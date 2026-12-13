@@ -11,8 +11,7 @@ const research = projects.filter(p => p.type === "Research");
 const engineering = projects.filter(p => p.type === "Engineering");
 const experience = [
  {company:"Oracle India",role:"Software Engineering Intern",when:"May – July 2026 · OCI File Storage Services · Bengaluru",body:"Built a modular Java/Python fault-injection framework for distributed-storage resilience testing across network, NFS/SMB high-availability and Istio service-mesh scenarios. Automated planning, execution, evidence capture, validation and recovery; the résumé reports an 80% reduction in manual effort and 10+ engineering hours saved per campaign. Deployed on Oracle Kubernetes Engine and adopted for ongoing resilience testing.",chips:[{value:"80%",label:"less manual effort (résumé-reported)"},{value:"10+ h",label:"saved per campaign (résumé-reported)"}]},
- {company:"Oracle",role:"Software Engineering Intern",when:"Oracle NoSQL Database · dates to confirm",body:"Worked on a Query Workbench IntelliJ plugin. Public-facing details are intentionally limited to the verified project context.",chips:[]},
- {company:"Quest Global",role:"Intern",when:"Digital Health Platform · dates to confirm",body:"Internship experience within a digital health platform. Further responsibilities are not expanded beyond the details currently available.",chips:[]}
+ {company:"Quest Global",role:"Incoming Intern",when:"UPCOMING · Digital Health Platform",body:"Upcoming internship with Quest Global's Digital Health Platform.",chips:[]}
 ];
 const awards = [
  "EY Scholarship 2025 — Top 50 All-India Finalist",
