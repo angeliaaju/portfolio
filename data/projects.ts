@@ -1,5 +1,5 @@
 export type Project = {
- slug:string; number:string; title:string; subtitle:string; category:string; type:"Research"|"Engineering"; date:string; image:string|null; architectureImage?:string; architectureImageAlt?:string; summary:string; tags:string[]; sections:[string,string][]; links?:{label:string;url:string}[]; note:string; highlights?:{value:string;label:string}[];
+ slug:string; number:string; title:string; subtitle:string; category:string; type:"Research"|"Engineering"; date:string; image:string|null; architectureImage?:string; architectureImageAlt?:string; architectureImages?:{src:string;alt:string;width:number;height:number;caption:string}[]; summary:string; tags:string[]; sections:[string,string][]; links?:{label:string;url:string}[]; note:string; highlights?:{value:string;label:string}[];
 };
 
 export const projects: Project[] = [
@@ -101,20 +101,27 @@ export const projects: Project[] = [
  note:"Based on the supplied repository description and architecture diagram. The simulator uses placeholder credentials that must be configured. The architecture documents a Wokwi simulation, not a verified physical-device deployment."
 },
 {
- slug:"microservices", number:"05", title:"Scalable Lightweight Microservice Architecture", subtitle:"A containerised service architecture with API mediation and operational monitoring",
- category:"DISTRIBUTED SYSTEMS · CLOUD NATIVE", type:"Engineering", date:"January 2025", image:"/images/microservice-hackathon-architecture.png",
- summary:"A lightweight microservice demonstration organised around an API Gateway, User Management and Data Storage services, with Prometheus metrics and Grafana dashboards.",
- tags:["Node.js","Docker","Microservices","API Gateway","Prometheus","Grafana","Kubernetes concepts"],
- sections:[
-  ["Architecture overview","The system is organised into core services and a monitoring layer. The core-services boundary contains an API Gateway, Data Storage and User Management components; the monitoring boundary contains Prometheus and Grafana."],
-  ["Request flow and service boundaries","The client sends user and data requests through the API Gateway. The gateway proxies requests to the User Management service, which returns user data. The architecture labels the service implementation files as app.js and depicts the data-storage component separately."],
-  ["Containerisation","The repository describes independent services packaged in Docker containers. Containerisation is used to support portability across environments, isolate service dependencies and provide a consistent runtime. The documentation includes a Docker-based execution flow for the backend service."],
-  ["Monitoring and observability","Prometheus scrapes metrics from the services, and Grafana queries Prometheus as its data source to display dashboards. This provides a monitoring path alongside the application request flow."],
-  ["Scaling status","The repository describes changing Kubernetes deployment replicas as the intended way to scale the User Management service, but explicitly identifies this as future work. The portfolio therefore does not claim a completed Kubernetes scaling deployment."],
-  ["Engineering focus","Service decomposition, API mediation, container isolation, service communication and operational visibility through metrics and dashboards."]
+ slug:"smritim", number:"05", title:"Smritim — Patient Safety Platform", subtitle:"A Flutter patient-safety app and clinical-safety backend for medication adherence and adverse-reaction reporting",
+ category:"DIGITAL HEALTH · PATIENT SAFETY", type:"Engineering", date:"Ongoing", image:null,
+ summary:"Smritim is a patient-safety platform for medication adherence, adverse-reaction reporting and clinical safety workflows. Its Flutter app supports patient-facing adherence, chatbot and symptom-reporting experiences; its Express backend provides authenticated APIs, safety-rule evaluation, alerts and PvPI case management. The app and backend are maintained as two repositories but form one integrated project.",
+ tags:["Flutter","Dart","REST APIs","Node.js","Express","Sequelize","MySQL","Medication Safety","ADR Reporting","PvPI","Google Cloud Platform"],
+ architectureImages:[
+  {src:"/images/smritim-app-architecture.png",alt:"Smritim Flutter application architecture showing patient, clinician and hospital administrator workflows, the shared REST API client and connection to the Smritim backend.",width:2048,height:814,caption:"Smritim app architecture · patient, clinician and hospital-administrator workflows"},
+  {src:"/images/smritim-backend-architecture.png",alt:"Smritim backend architecture showing Express API workflows, identity and compliance, clinical-safety services, persistence models and MySQL.",width:2048,height:1201,caption:"Smritim backend architecture · API workflows, clinical safety, identity and persistence"}
  ],
- links:[{label:"GitHub repository",url:"https://github.com/Angeliaaju/microservice-hackathon"}],
- note:"Based on the supplied README excerpt and architecture diagram. The README describes Kubernetes replica-based scaling as future work; this case study does not claim that scaling was implemented."
+ sections:[
+  ["Project overview","Smritim is a Flutter patient-safety app and clinical-safety backend designed around medication adherence, adverse-reaction reporting and safety workflows. The app and backend are separate codebases—smritim-app and smritm-backend—but are presented here as one end-to-end project."],
+  ["Patient workflows","Patients can use the app to confirm medication adherence, interact with a conversational chatbot and report symptoms. The patient-facing experience includes a home screen, medication-adherence workflow, chatbot interface and symptom-reporting screens. The chatbot supports English and Malayalam, as represented in the app architecture."],
+  ["Clinician and hospital-administrator workflows","Clinicians can view clinical alerts and create PvPI cases. Hospital administrators can review and submit cases and audit safety events. These workflows are represented separately from the patient experience in the app architecture."],
+  ["Application and API boundary","The Flutter application includes a shared REST API client and communicates with REST APIs exposed by the Smritim backend. The supplied repository material does not establish Flutter-side routing or specific API call paths, so those implementation details are intentionally not inferred in this case study."],
+  ["Backend architecture","The backend is documented as an Express API organized around medication, patient-chatbot, LLM-fallback, user, clinician and medication-schedule APIs, alongside adherence logging. Its runtime architecture also includes authentication and JWT role checks, audit logging, clinical-safety services, notifications, reports, alerts, mood rules and PvPI case workflows."],
+  ["Clinical-safety capabilities","The backend architecture identifies sleep evaluation, ADR rule evaluation, alert notifications, clinical report generation, alert APIs, mood-rule evaluation and PvPI case management. These components support the platform's clinical-safety workflows; this description does not claim clinical validation or autonomous clinical decision-making."],
+  ["Persistence and data access","The backend uses Sequelize models with a MySQL database. The architecture identifies a database configuration layer and a PvPI case model. The graph reflects documented routes and sampled call sites; internals of routes that were not sampled are not assumed beyond what the README or app wiring supports."],
+  ["Project organization","The project is maintained in two repositories: smritim-app for the Flutter patient-facing and role-based application, and smritm-backend for the Express clinical-safety API and persistence layer. Together, they form one patient-safety product rather than two independent portfolio projects."],
+  ["Testing and deployment status","The app has been added to Google Play and is currently undergoing closed testing with a limited group of selected psychiatric patients. Following successful testing, the planned next step is public distribution through Google Play and the Apple App Store. Deployment of the backend to Google Cloud Platform (GCP) is also planned; it is not represented here as a completed production deployment."],
+  ["Architecture and evidence boundaries","The app diagram documents the patient, clinician and hospital-administrator workflows, the shared REST API client and the connection to the backend. The backend diagram documents the Express runtime, API groupings, identity and compliance components, clinical-safety services and persistence. Where source excerpts do not show app-side routing or API calls, those connections are deliberately omitted rather than inferred."]
+ ],
+ note:"Smritim is one project comprising the smritim-app Flutter client and the smritm-backend service. Current status: Google Play closed testing with a limited group of selected psychiatric patients. Public Play Store and App Store release and GCP backend deployment are planned after successful testing; they are not claimed as completed."
 },
 {
  slug:"codeinit-user-management", number:"06", title:"Code.INIT() — User Management Platform", subtitle:"Angular frontend, Spring Boot REST services and JWT-based access control",

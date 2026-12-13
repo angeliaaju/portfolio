@@ -20,7 +20,9 @@ const dims: Record<string,[number,number]> = {
   "/images/codeinit-user-management-architecture.png":[1325,2048],
   "/images/shift-algebra-architecture.jpeg":[1170,828],
   "/images/deep-pomcp-architecture.jpeg":[983,1267],
-  "/images/ehc-cyclegan-architecture.jpeg":[1170,395]
+  "/images/ehc-cyclegan-architecture.jpeg":[1170,395],
+  "/images/smritim-app-architecture.png":[2048,814],
+  "/images/smritim-backend-architecture.png":[2048,1201]
 };
 
 function ShiftAlgebraVisual() {
@@ -209,6 +211,14 @@ export default function ProjectPage({params}:{params:{slug:string}}){
     height={dims[p.architectureImage]?.[1] ?? 800}
     caption={`Research architecture · ${p.title}`}
    />}
+   {!isShiftAlgebra && p.architectureImages?.map(diagram => <ImageZoom
+    key={diagram.src}
+    src={diagram.src}
+    alt={diagram.alt}
+    width={diagram.width}
+    height={diagram.height}
+    caption={diagram.caption}
+   />)}
    <div className="detail-layout">
     <aside className="detail-side">
      <p className="side-title">{p.type} project</p>
