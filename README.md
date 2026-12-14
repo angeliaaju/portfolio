@@ -1,6 +1,27 @@
 # Angelia Aju Mathai — Research & Engineering Portfolio
 
-A responsive Next.js portfolio with an editorial visual system and detailed case studies for research and engineering work.
+A responsive Next.js portfolio with detailed case studies spanning decision-making under uncertainty, machine learning, medical-image translation and dependable software systems.
+
+## Research case studies
+
+| Project | Focus | Research brief |
+|---|---|---|
+| [Shift Algebra](https://angelia-one-beta.vercel.app/projects/shift-algebra) | Forecasting classifier behaviour under composed image transformations | [SHIFT-ALGEBRA.md](SHIFT-ALGEBRA.md) |
+| [Deep-POMCP](https://angelia-one-beta.vercel.app/projects/deep-pomcp) | Neural belief-space planning for decentralized multi-agent pursuit–evasion | [DEEP-POMCP.md](DEEP-POMCP.md) |
+| [EHC-CycleGAN](https://angelia-one-beta.vercel.app/projects/ehc-cyclegan) | Edge- and HU-conditioned CBCT-to-synthetic-CT translation | [EHC-CYCLEGAN.md](EHC-CYCLEGAN.md) |
+
+Supporting reports:
+- [Deep-POMCP capstone report](public/Deep-POMCP.pdf)
+- [EHC-CycleGAN report](public/Edge-HU%20Conditioned%20CycleGAN.pdf)
+- [Shift Algebra report](public/ShiftAlgebra.pdf)
+
+## Engineering case studies
+
+- PantrySync — Flutter, Wokwi/MicroPython, Azure IoT Hub, Node.js and Cosmos DB.
+- Scalable Lightweight Microservice Architecture — Docker, API gateway, Prometheus and Grafana.
+- Code.INIT() User Management Platform — Angular, Spring Boot, JWT, Docker, Prometheus and Grafana.
+- Production-Style RAG Pipeline — Airflow, OpenSearch, PostgreSQL, LlamaIndex and Langfuse.
+- Smritim — Flutter client, Node.js backend and medication-adherence / adverse-drug-reaction reporting workflows.
 
 ## Run locally
 
@@ -14,45 +35,26 @@ A responsive Next.js portfolio with an editorial visual system and detailed case
 - `npm run build`
 - `npm start`
 
-## Deploy
-
-Push this folder to GitHub and import it into Vercel as a Next.js project.
-
-## Before public launch
-
-1. Add the approved CV PDF at `public/Angelia-Aju-Mathai-CV.pdf` (the homepage CV link points to this path).
-2. Add a LinkedIn URL in `data/profile.ts` if you want it linked.
-3. Review all public project details and report-reported metrics.
-4. Confirm the Oracle description complies with confidentiality obligations.
-5. Verify the public repository URLs and ensure they are the intended repositories.
-
-## Portfolio content
+## Repository structure
 
 - `data/profile.ts` — profile, academic figures and contact details
 - `data/projects.ts` — research and engineering case studies
 - `app/page.tsx` — homepage
 - `app/projects/[slug]/page.tsx` — individual project pages
-- `public/images/` — supplied architecture diagrams
+- `public/images/` — architecture diagrams
+- Root-level research briefs — concise project summaries, methods, reported results and scope notes
 
-## Research projects
+## Deployment
 
-- Shift Algebra: Forecasting Model Behaviour Under Composed Image Transformations
-- Deep-POMCP: Neural Belief-Space Planning for Multi-Agent Pursuit–Evasion
-- EHC-CycleGAN: CBCT-to-Synthetic CT Translation for Radiation Therapy
+Push this repository to GitHub and import it into Vercel as a Next.js project. Set `NEXT_PUBLIC_SITE_URL` to the deployed domain so sitemap, robots.txt and Open Graph URLs resolve correctly.
 
-## Engineering projects
+## Evidence and scope
 
-- PantrySync — Flutter, Wokwi/MicroPython, Azure IoT Hub, Node.js and Cosmos DB
-- Scalable Lightweight Microservice Architecture — Docker, API gateway, Prometheus and Grafana
-- Code.INIT() User Management Platform — Angular, Spring Boot, JWT, Docker, Prometheus and Grafana
-- Production-Style RAG Pipeline — Airflow, OpenSearch, PostgreSQL, LlamaIndex and Langfuse
+The case studies distinguish implemented and documented components from future work. Reported research results are presented with their stated evaluation settings and limitations; they should not be read as evidence of clinical readiness, physical-robot deployment or generalization beyond the documented experiments. Review project details and confidentiality constraints before public updates.
 
-The case studies distinguish implemented and documented components from future work. Research metrics are attributed to the supplied résumé or reports and are not independently revalidated by this site.
+## Design notes
 
-## Redesign notes
-
-- Five themes (Paper, Night, Slate, Sepia, High contrast) are defined as CSS variables at the top of `app/globals.css`. The choice is saved in localStorage and defaults to the visitor's system setting.
-- Fonts are self-hosted through `@fontsource` packages (no Google Fonts request).
-- Set `NEXT_PUBLIC_SITE_URL` to your real domain so the sitemap, robots.txt and Open Graph URLs are correct.
-- The CV button appears only when `public/Angelia-Aju-Mathai-CV.pdf` exists. LinkedIn appears only when `linkedin` is set in `data/profile.ts`.
-- Publications, statement of purpose and recommenders are hidden. Turn them on in the `optional` block of `data/profile.ts`.
+- Five themes (Paper, Night, Slate, Sepia, High contrast) are defined in `app/globals.css`.
+- Fonts are self-hosted through `@fontsource` packages.
+- The CV button depends on `public/Angelia-Aju-Mathai-CV.pdf`.
+- LinkedIn appears only when `linkedin` is set in `data/profile.ts`.
