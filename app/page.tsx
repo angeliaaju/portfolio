@@ -92,7 +92,7 @@ export default function Home(){
 
    <section className="section shell" id="education"><Reveal>
     <div className="section-head"><h2>Education and recognition.</h2><p>Academic preparation, interdisciplinary study and selected recognition.</p></div>
-    <div className="education-layout"><div className="education-main"><p className="item-meta">2023 – August 2027</p><h3>National Institute of Technology Calicut</h3><p>B.Tech in Electronics and Communication Engineering</p><div className="education-scores"><div><span>Major CGPA</span><b>9.49 / 10</b></div><div><span>AI &amp; ML minor</span><b>9.75 / 10</b></div></div></div><div className="coursework"><h3 className="side-title">Relevant coursework</h3><ul>{["Data Structures & Algorithms","Probability & Statistics","Linear Algebra","Operating Systems","Computer Networks","Database Management Systems","Machine Learning","Optimization"].map(c=><li key={c}>{c}</li>)}</ul></div></div>
+    <div className="education-layout"><div className="education-main"><p className="item-meta">2023 – August 2027</p><h3>National Institute of Technology Calicut</h3><p>B.Tech in Electronics and Communication Engineering</p><div className="education-scores"><div><span>Major CGPA</span><b>9.47 / 10</b></div><div><span>AI &amp; ML minor</span><b>9.75 / 10</b></div></div></div><div className="coursework"><h3 className="side-title">Relevant coursework</h3><ul>{["Data Structures & Algorithms","Probability & Statistics","Linear Algebra","Operating Systems","Computer Networks","Database Management Systems","Machine Learning","Optimization"].map(c=><li key={c}>{c}</li>)}</ul></div></div>
     <ul className="awards-list">{awards.map(a=><li key={a}><Award size={18} aria-hidden/><p>{a}</p></li>)}</ul>
    </Reveal></section>
 
