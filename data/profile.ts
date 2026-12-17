@@ -6,7 +6,7 @@ export const profile = {
   graduation: "August 2027",
   institution: "National Institute of Technology Calicut",
   degree: "B.Tech — Electronics and Communication Engineering",
-  cgpa: "9.49/10",
+  cgpa: "9.47/10",
   minor: "9.75/10",
   headline: "Research-minded engineering. Systems built with intent.",
   intro: "I am an Electronics and Communication Engineering undergraduate at NIT Calicut, working at the intersection of intelligent decision-making, machine learning and dependable software systems."
